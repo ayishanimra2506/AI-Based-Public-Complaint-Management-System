@@ -1,18 +1,55 @@
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #eaf3ff;
     margin: 0;
-    padding: 0;
+    background-color: #f0f5ff;
+    color: #333;
+}
+
+header {
+    background-color: #123c69;
+    color: white;
+    padding: 20px;
     text-align: center;
 }
 
-h1 {
+.hero {
+    text-align: center;
+    padding: 70px 20px;
+    background-color: #dceaff;
+}
+
+.hero h1 {
     color: #123c69;
-    margin-top: 100px;
     font-size: 32px;
 }
 
-p {
-    color: #444;
+.hero p {
     font-size: 18px;
+    margin-bottom: 25px;
+}
+
+button {
+    background-color: #1675d1;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    margin: 8px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.services {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.card {
+    display: inline-block;
+    background-color: white;
+    padding: 20px;
+    margin: 12px;
+    width: 230px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #cccccc;
 }
