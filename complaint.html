@@ -5,48 +5,28 @@
     <title>Register Complaint</title>
     <link rel="stylesheet" href="style.css">
 </head>
-    
-<script>
-function submitComplaint(event) {
-    event.preventDefault();
-
-    let complaintID = "CMP" + Math.floor(100000 + Math.random() * 900000);
-
-    alert(
-        "Your complaint has been submitted successfully!\n" +
-        "Your Complaint ID is: " + complaintID
-    );
-
-    return false;
-}
-</script>
-
 <body>
 
 <header>
-    <h2>Register a Public Complaint</h2>
+    <h2>Public Complaint Management System</h2>
 </header>
 
 <section class="hero">
     <h1>Submit Your Complaint</h1>
-    <p>Please provide the details of your public problem.</p>
+    <p>Please provide details about the public problem.</p>
 
-    <form onsubmit="return submitComplaint(event);">
+    <form id="complaintForm">
+
         <label>Your Name:</label><br>
-        <input type="text" placeholder="Enter your name" required>
+        <input type="text" id="name" placeholder="Enter your name" required>
         <br><br>
-        
-<label>Upload Complaint Photo:</label><br>
-<input type="file" accept="image/*">
-<br><br>
-
 
         <label>Mobile Number:</label><br>
-        <input type="tel" placeholder="Enter mobile number" required>
+        <input type="tel" id="mobile" placeholder="Enter mobile number" required>
         <br><br>
 
         <label>Complaint Category:</label><br>
-        <select required>
+        <select id="category" required>
             <option value="">Select category</option>
             <option>Road Problem</option>
             <option>Water Problem</option>
@@ -58,16 +38,54 @@ function submitComplaint(event) {
         <br><br>
 
         <label>Complaint Description:</label><br>
-        <textarea placeholder="Describe your problem" required></textarea>
+        <textarea id="description" placeholder="Describe your problem" required></textarea>
         <br><br>
 
         <label>Location:</label><br>
-        <input type="text" placeholder="Enter your area or village" required>
+        <input type="text" id="location" placeholder="Enter your village or area" required>
+        <br><br>
+
+        <label>Upload Complaint Photo:</label><br>
+        <input type="file" id="photo" accept="image/*">
         <br><br>
 
         <button type="submit">Submit Complaint</button>
+
     </form>
 </section>
+
+<script>
+document.getElementById("complaintForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let complaintID = "CMP" + Math.floor(100000 + Math.random() * 900000);
+
+    let complaint = {
+        id: complaintID,
+        name: document.getElementById("name").value,
+        mobile: document.getElementById("mobile").value,
+        category: document.getElementById("category").value,
+        description: document.getElementById("description").value,
+        location: document.getElementById("location").value,
+        photo: document.getElementById("photo").value.split("\\").pop(),
+        status: "Pending"
+    };
+
+    let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+
+    complaints.push(complaint);
+
+    localStorage.setItem("complaints", JSON.stringify(complaints));
+
+    alert(
+        "Complaint submitted successfully!\n" +
+        "Your Complaint ID: " + complaintID
+    );
+
+    this.reset();
+});
+</script>
 
 </body>
 </html>
