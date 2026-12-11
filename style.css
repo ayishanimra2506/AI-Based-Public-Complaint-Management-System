@@ -1,0 +1,18 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eaf3ff;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+h1 {
+    color: #123c69;
+    margin-top: 100px;
+    font-size: 32px;
+}
+
+p {
+    color: #444;
+    font-size: 18px;
+}
