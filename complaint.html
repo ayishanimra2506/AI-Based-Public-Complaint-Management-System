@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Complaint</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>Register a Public Complaint</h2>
+</header>
+
+<section class="hero">
+    <h1>Submit Your Complaint</h1>
+    <p>Please provide the details of your public problem.</p>
+
+    <form>
+        <label>Your Name:</label><br>
+        <input type="text" placeholder="Enter your name" required>
+        <br><br>
+
+        <label>Mobile Number:</label><br>
+        <input type="tel" placeholder="Enter mobile number" required>
+        <br><br>
+
+        <label>Complaint Category:</label><br>
+        <select required>
+            <option value="">Select category</option>
+            <option>Road Problem</option>
+            <option>Water Problem</option>
+            <option>Garbage Problem</option>
+            <option>Street Light Problem</option>
+            <option>Drainage Problem</option>
+            <option>Other</option>
+        </select>
+        <br><br>
+
+        <label>Complaint Description:</label><br>
+        <textarea placeholder="Describe your problem" required></textarea>
+        <br><br>
+
+        <label>Location:</label><br>
+        <input type="text" placeholder="Enter your area or village" required>
+        <br><br>
+
+        <button type="submit">Submit Complaint</button>
+    </form>
+</section>
+
+</body>
+</html>
