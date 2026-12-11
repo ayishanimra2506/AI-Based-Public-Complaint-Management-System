@@ -13,17 +13,46 @@
 
 <section class="hero">
     <h1>Track Your Complaint</h1>
+    <p>Enter your Complaint ID to check its status.</p>
 
-    <p>Enter your complaint ID to check its status.</p>
-
-    <form>
+    <form id="trackForm">
         <label>Complaint ID:</label><br>
-        <input type="text" placeholder="Enter your complaint ID" required>
+        <input type="text" id="complaintID"
+               placeholder="Example: CMP123456" required>
         <br><br>
 
         <button type="submit">Check Status</button>
     </form>
+
+    <div id="result"></div>
 </section>
+
+<script>
+document.getElementById("trackForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let enteredID = document.getElementById("complaintID").value.trim();
+
+    let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+
+    let complaint = complaints.find(function(item) {
+        return item.id.toLowerCase() === enteredID.toLowerCase();
+    });
+
+    let result = document.getElementById("result");
+
+    if (complaint) {
+        result.innerHTML =
+            "<h2>Complaint Found!</h2>" +
+            "<p><b>Complaint ID:</b> " + complaint.id + "</p>" +
+            "<p><b>Category:</b> " + complaint.category + "</p>" +
+            "<p><b>Location:</b> " + complaint.location + "</p>" +
+            "<p><b>Status:</b> " + complaint.status + "</p>";
+    } else {
+        result.innerHTML = "<h2>Complaint ID not found!</h2>";
+    }
+});
+</script>
 
 </body>
 </html>
