@@ -44,6 +44,19 @@
         <label>Location:</label><br>
         <input type="text" id="location" placeholder="Enter your village or area" required>
         <br><br>
+        
+<div class="ai-section">
+    <h3>AI Complaint Classification</h3>
+
+    <button type="button" onclick="classifyComplaint()">
+        Analyse Complaint with AI
+    </button>
+
+    <p id="aiResult">
+        AI category suggestion will appear here.
+    </p>
+</div>
+
 
         <label>Upload Complaint Photo:</label><br>
         <input type="file" id="photo" accept="image/*">
@@ -55,6 +68,33 @@
 </section>
 
 <script>
+    
+function classifyComplaint() {
+
+    let description = document.getElementById("description").value.toLowerCase();
+
+    let category = "Other";
+
+    if (description.includes("road") || description.includes("pothole")) {
+        category = "Road Problem";
+    }
+    else if (description.includes("water") || description.includes("leakage")) {
+        category = "Water Problem";
+    }
+    else if (description.includes("garbage") || description.includes("waste") || description.includes("dump")) {
+        category = "Garbage Problem";
+    }
+    else if (description.includes("drainage") || description.includes("sewage")) {
+        category = "Drainage Problem";
+    }
+    else if (description.includes("street light") || description.includes("electricity")) {
+        category = "Street Light Problem";
+    }
+
+    document.getElementById("aiResult").innerText =
+        "AI Suggested Category: " + category;
+}
+
 document.getElementById("complaintForm").addEventListener("submit", function(event) {
 
     event.preventDefault();
